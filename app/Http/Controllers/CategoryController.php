@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Traits\CategoryImageFileStorage;
 use Exception;
 use App\Models\Category;
 use Illuminate\Auth\Events\Validated;
@@ -12,10 +13,11 @@ class CategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
+    use CategoryImageFileStorage;
     public function index()
     {
-        $allcategories = Category::validate();
-        return view('categories.index', compact('categories'));
+        $allCategories = Category::orderBy('name')->paginate(20);
+        return view('categories.index', compact('allCategories', $allCategories));
     }
 
     /**
@@ -23,6 +25,8 @@ class CategoryController extends Controller
      */
     public function create()
     {
+        $category = new Category();
+        $caregories = Category::all();
         return view('categories.create');
     }
 
@@ -70,20 +74,19 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        try {
-            $category->delete();
-            return back()->with('message', 'Category #' . $category->id . ' deleted successfully')->with('message_type', 'message_success');
-
-        } catch (Exception $e) {
-           return back()
-                ->with('message', "Failed to delete category #{$category->id}.")
-                ->with('message_type', "message_error");
-        }
-        return redirect()->route('categories.index');
+        
+        $category->delete();
+        $alertMsg = 'Category deleted successfully.';
+        $alertType = 'success';
+        return redirect()->back()
+            ->with('alert-type', $alertType)
+            ->with('alert-msg', $alertMsg);
     }
     public function destroyImage(Category $category)
     {
-        $category->deleteImage($category->image);
-        return redirect()->route('categories.index');
+        if ($this->deleteCategoryImage($category)) {
+            return redirect()->back()->with('alert-type', 'success')->with('alert-msg', 'Image deleted successfully.');
+        }
+        return redirect()->back()->with('alert-type', 'error')->with('alert-msg', 'Failed to delete image.');
     }
 }

@@ -19,7 +19,10 @@
             </section>
         </div>
     </div>
-    <form >
-        @method="POST" action="{{ route('categories.destroy', ['category' => $category]) }}" class="flex items-center">
+    <form class="hidden" id="form_to_delete_photo"
+        method="POST" 
+        action="{{ route('categories.photo.destroy', ['category' => $category]) }}">
+        @csrf
+        @method('DELETE')
     </form>
 </x-layouts.main-content>

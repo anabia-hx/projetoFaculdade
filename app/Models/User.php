@@ -12,17 +12,22 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
+use App\Traits\UserImageFileStorage;
+
 
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable,SoftDeletes;
+    use HasFactory, Notifiable, SoftDeletes, UserImageFileStorage;
 
     /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
      */
+
+    public $timestamps = true;
+
     protected $fillable = [
         'name',
         'email',
@@ -52,6 +57,8 @@ class User extends Authenticatable implements MustVerifyEmail
     protected function casts(): array
     {
         return [
+            'deleted_at' => 'datetime',
+            'created_at' => 'datetime',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
@@ -67,18 +74,49 @@ class User extends Authenticatable implements MustVerifyEmail
             ->map(fn (string $name) => Str::of($name)->substr(0, 1))
             ->implode('');
     }
-    public function getPhotoFullUrlAttribute()
+
+
+    /**
+     * Get the user's full name.
+     */
+    public function fullName(): string
     {
-        if (
-            $this->photo_url &&
-            Storage::disk('public')->exists("users/{$this->photo_url}")
-        ) {
-            return asset("storage/users/{$this->photo_url}");
-        } else {
-            return asset("storage/users/anonymous.png");
-        }
+        return Str::of($this->name)
+            ->explode(' ')
+            ->map(fn (string $name) => Str::of($name)->title())
+            ->implode(' ');
+    }
+    public function firstLastInitial(): string
+    {
+        $allNames = Str::of($this->name)
+            ->explode(' ');
+        $firstName = $allNames->first();
+        $lastName = $allNames->count() > 1 ? $allNames->last() : '';
+        return Str::of($firstName)->substr(0, 1)
+            ->append(' ')
+            ->append(Str::of($lastName)->substr(0, 1));
     }
 
+    public function firstLastName(): string
+    {
+        $allNames = Str::of($this->name)
+            ->explode(' ');
+        $firstName = $allNames->first();
+        $lastName = $allNames->count() > 1 ? $allNames->last() : '';
+        return Str::of($firstName)
+            ->append(' ')
+            ->append(Str::of($lastName));
+    }
+    public function getPhotoFullUrlAttribute()
+    {
+        if ($this->photo_url && Storage::disk('public')->exists("users/{$this->photo_url}")) {
+            return asset("storage/users/{$this->photo_url}");
+        }
+        return null;
+        // Alternative to the above code - returns a default photo if the user has no photo
+        //return asset("storage/photos/anonymous.png");
+    }
+    
     public function card(): HasOne
     {
         return $this->hasOne(Card::class, 'id', 'id')->withTrashed();
@@ -86,5 +124,9 @@ class User extends Authenticatable implements MustVerifyEmail
     public function supply_orders(): HasMany
     {
         return $this->hasMany(SupplyOrder::class, 'user_id', 'id')->withTrashed();
+    }
+    public function stock_adjustments(): HasMany
+    {
+        return $this->hasMany(StockAdjustment::class, 'user_id', 'id')->withTrashed();
     }
 }

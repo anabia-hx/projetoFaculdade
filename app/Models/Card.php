@@ -13,4 +13,12 @@ class Card extends Model
     public $incrementing = false;
     protected $fillable = ['card_number', 'balance'];
 
+    public function user()
+    {
+        return $this->hasOne(User::class, 'id','id');
+    }
+    public function operations()
+    {
+        return $this->hasMany(Operation::class, 'card_id');
+    }
 }

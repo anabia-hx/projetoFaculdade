@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
-use App\Models\Category;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 // use App\Http\Controllers\CourseController;
@@ -22,9 +22,15 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
-    Route::delete('categories/{category}/image', [CategoryController::class, 'destroyImage'])
-    ->name('categories.image.destroy');
-    Route::resource('categories',CategoryController::class);
+        
+    Route::resource('categories', CategoryController::class);
+    Route::resource('products', ProductController::class);
+    Route::middleware(['can:admin'])->group(function () {
+        Route::delete('categories/{category}/image', [CategoryController::class, 'destroyImage'])
+        ->name('categories.image.destroy');
+        Route::delete('products/{product}/image', [ProductController::class, 'destroyImage'])
+        ->name('products.image.destroy');
+    });
 });
 
 /*Route::get('courses/showcase', [CourseController::class, 'showCase'])
