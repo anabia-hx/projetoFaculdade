@@ -2,11 +2,11 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ShippingCostController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
-// use App\Http\Controllers\CourseController;
-// use App\Http\Controllers\DisciplineController;
-// use App\Http\Controllers\DepartmentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,18 +18,24 @@ Route::view('dashboard', 'dashboard')
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
-
+    Route::middleware(['can:settings'])->group(function () {
+        Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+    });
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
-        
+
     Route::resource('categories', CategoryController::class);
     Route::resource('products', ProductController::class);
-    Route::middleware(['can:admin'])->group(function () {
+Route::resource('settings/shipping-costs', ShippingCostController::class)
+            ->names('settings.shipping-costs');
+    Route::middleware(['can:board'])->group(function () {
+        
         Route::delete('categories/{category}/image', [CategoryController::class, 'destroyImage'])
-        ->name('categories.image.destroy');
+            ->name('categories.image.destroy');
         Route::delete('products/{product}/image', [ProductController::class, 'destroyImage'])
-        ->name('products.image.destroy');
+            ->name('products.photo.destroy');
     });
 });
 
@@ -39,6 +45,6 @@ Route::resource('courses', CourseController::class);
 Route::resource('disciplines', DisciplineController::class);
 Route::resource('departments', DepartmentController::class);*/
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 
 

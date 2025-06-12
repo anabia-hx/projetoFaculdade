@@ -22,14 +22,14 @@ class ProductFormRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category_id' => 'required|string|max:255|exists:categories,id',
+            'category_id' => 'required|integer|min:0|exists:categories,id',
             'name' => 'required|string|max:255',
             'description' => 'required|string',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:0',
             'discount_min_qty' => 'nullable|integer|min:0',
             'discount' => 'nullable|numeric|min:0|max:100',
-            'photo' => 'nullable|image|max:4096', // 4MB max
+            'photo_file' => 'nullable|image|max:4096', // 4MB max
             'stock_upper_limit' => 'required|integer|min:0',
             'stock_lower_limit' => 'required|integer|min:0',
         ];

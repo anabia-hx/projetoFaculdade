@@ -22,7 +22,11 @@ class UserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email,' . $this->user?->id,
+            'password' => 'nullable|string|min:8|confirmed',
+            'role' => 'required|in:employee',
+            'photo_file' => 'nullable|image|max:4096', // 4MB max
         ];
     }
 }

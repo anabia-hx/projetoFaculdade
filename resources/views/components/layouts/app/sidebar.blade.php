@@ -17,16 +17,18 @@
             <flux:navlist.group :heading="__('Platform')" class="grid">
                 <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
                     wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
+                <flux:navlist.item icon="cube" :href="route('products.index')" :current="request()->routeIs('products.*')"
+                    wire:navigate>{{ __('Products') }}</flux:navlist.item>
+                <flux:navlist.item icon="folder" :href="route('categories.index')" :current="request()->routeIs('categories.*')"
+                    wire:navigate>{{ __('Categories') }}</flux:navlist.item>
             </flux:navlist.group>
         </flux:navlist>
 
         <flux:spacer />
 
         <flux:navlist variant="outline">
-            <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit"
-                target="_blank">
-                {{ __('Repository') }}
-            </flux:navlist.item>
+            <flux:navlist.item icon="home" :href="route('settings.shipping-costs.index')" :current="request()->routeIs('settings.shipping-costs.*')"
+                    wire:navigate>{{ __('Shipping Costs') }}</flux:navlist.item>
 
             <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire"
                 target="_blank">

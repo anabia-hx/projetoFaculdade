@@ -13,15 +13,15 @@
                     </div>
                     <div class="flex mt-6">
                         <flux:button variant="primary" type="submit"  class="uppercase">Save</flux:button>
-                        <flux:button variant="filled" class="uppercase ms-4" href="{{ url()->full() }}">Cancel</flux:button>
+                        <flux:button variant="filled" class="uppercase ms-4" href="{{ route('categories.index') }}">Cancel</flux:button>
                     </div>
                 </form>
             </section>
         </div>
     </div>
-    <form class="hidden" id="form_to_delete_photo"
+    <form class="hidden" id="form_to_delete_image"
         method="POST" 
-        action="{{ route('categories.photo.destroy', ['category' => $category]) }}">
+        action="{{ route('categories.image.destroy', ['category' => $category]) }}">
         @csrf
         @method('DELETE')
     </form>

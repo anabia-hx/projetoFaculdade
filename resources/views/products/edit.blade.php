@@ -23,7 +23,7 @@
                     @csrf
                     @method('PUT')
                     <div class="mt-6 space-y-4">
-                        @include('products.partials.fields', ['mode' => 'edit'])
+                        @include('products.partials.fields', ['mode' => 'edit', 'categories' => $categories, 'product' => $product])
                     </div>
                     <div class="flex mt-6">
                         <flux:button variant="primary" type="submit"  class="uppercase">Save</flux:button>
@@ -33,4 +33,10 @@
             </section>
         </div>
     </div>
+    <form class="hidden" id="form_to_delete_photo"
+        method="POST" 
+        action="{{ route('products.photo.destroy', ['product' => $product]) }}">
+        @csrf
+        @method('DELETE')
+    </form>
 </x-layouts.main-content>

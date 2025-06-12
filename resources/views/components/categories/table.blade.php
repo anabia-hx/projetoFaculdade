@@ -18,7 +18,7 @@
         <tbody>
         @foreach ($categories as $category)
             <tr class="border-b border-b-gray-400 dark:border-b-gray-500">
-                <td class="px-2 py-2 text-left"><img class="w-10" src="{{ $category->imageFullUrl }}" alt="Category image"></td>
+                <td class="px-2 py-2 text-left"><img class="w-10" src="{{ $category->image_full_url }}" alt="Category image"></td>
                 <td class="px-2 py-2 text-left">{{ $category->name }}</td>
                 @if($showView)
                     <td class="ps-2 px-0.5">

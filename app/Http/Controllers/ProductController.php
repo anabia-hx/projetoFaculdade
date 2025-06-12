@@ -10,10 +10,17 @@ use App\Http\Requests\ProductFormRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Traits\ProductImageFileStorage;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
-class ProductController extends Controller
+class ProductController extends \Illuminate\Routing\Controller
 {
     use ProductImageFileStorage;
+    use AuthorizesRequests;
+
+    public function __construct()
+    {
+        $this->authorizeResource(Product::class);
+    }
 
     // The index method version uses the method whereInntegerInRaw to filter
     public function index(Request $request): View
@@ -100,8 +107,8 @@ class ProductController extends Controller
      */
     public function edit(Product $product): View
     {
-        return view('products.edit')
-            ->with('product', $product);
+        $categories = Category::all(); // ou pluck('name', 'id') se preferires
+        return view('products.edit', compact('product', 'categories'));
     }
 
     /**
@@ -113,6 +120,11 @@ class ProductController extends Controller
         if ($request->hasFile('photo')) {
             $product->deleteImage($product->photo);
             $product->photo = $this->storeProductImage($product, $request->file('photo'));
+        }
+        if ($request->hasFile('photo_file')) {
+            $product->deleteImage($product->photo);
+            $product->photo = $this->storeProductImage($product, $request->file('photo_file'));
+            $product->save();
         }
         $url = route('products.show', ['product' => $product]);
         $htmlMessage = "product <a href='$url'><u>{$product->name}</u></a> ({$product->id}) has been updated successfully!";

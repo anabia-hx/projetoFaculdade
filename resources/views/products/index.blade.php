@@ -4,7 +4,7 @@
         <div class="flex justify-start ">
             <div class="my-4 p-6 ">
                 <x-products.filter-card :categories="$categories" :filter-action="route('products.index')"
-                    :reset-url="route('products.index')" :category="request('category')" :name="request('name')"
+                    :reset-url="route('products.index')" :category="request('category_id')" :name="request('name')"
                     :price-min="request('priceMin')" :price-max="request('priceMax')" :stock-min="request('stockMin')"
                     :stock-max="request('stockMax')" />
                 @can('create', App\Models\Product::class)
@@ -14,8 +14,13 @@
                     </div>
                 @endcan
                 <div class="my-4 font-base text-sm text-gray-700 dark:text-gray-300">
-                    <x-products.table :products="$products" :showCategory="true" :showView="true" :showEdit="true"
-                        :showDelete="true"  />
+                    <x-products.table
+    :products="$products"
+    :showCategory="true"
+    :showView="true"
+    :showEdit="auth()->user()?->type === 'board'"
+    :showDelete="auth()->user()?->type === 'board'"
+/>
                 </div>
                 <div class="mt-4">
                     {{ $products->links() }}
