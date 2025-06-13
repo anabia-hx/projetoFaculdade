@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 use App\Traits\UserImageFileStorage;
+use App\Models\Card;
 
 
 class User extends Authenticatable implements MustVerifyEmail
@@ -131,4 +132,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Order::class, 'member_id', 'id');
     }
+
+
+
+
+    
 }

@@ -43,6 +43,10 @@
         <flux:spacer />
 
         <flux:navlist variant="outline">
+            <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit"
+                target="_blank">
+                {{ __('Repository') }}
+            </flux:navlist.item>
 
 
             <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire"
@@ -53,8 +57,16 @@
 
         <!-- Desktop User Menu -->
         <flux:dropdown position="bottom" align="start">
-            <flux:profile :name="auth()->user()->name" :initials="auth()->user()->initials()"
-                icon-trailing="chevrons-up-down" />
+         @php
+    $profileName = auth()->user()->name . ' (' . ucfirst(auth()->user()->type) . ')';
+@endphp
+
+<flux:profile
+    :name="$profileName"
+    :initials="auth()->user()->initials()"
+    icon-trailing="chevrons-up-down"
+/>
+>
 
             <flux:menu class="w-[220px]">
                 <flux:menu.radio.group>
@@ -78,7 +90,8 @@
                 <flux:menu.separator />
 
                 <flux:menu.radio.group>
-                    <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>{{ __('Settings') }}
+                    <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>
+                        {{ __('Settings') }}
                     </flux:menu.item>
                 </flux:menu.radio.group>
 
@@ -125,7 +138,8 @@
                 <flux:menu.separator />
 
                 <flux:menu.radio.group>
-                    <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>{{ __('Settings') }}
+                    <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>
+                        {{ __('Settings') }}
                     </flux:menu.item>
                 </flux:menu.radio.group>
 
