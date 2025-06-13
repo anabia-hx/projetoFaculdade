@@ -12,8 +12,7 @@ class Settings extends Model
      * @var array
      */
     protected $fillable = [
-        'name',
-        'value',
+        'membership_fee',
     ];
 
     /**
@@ -22,6 +21,6 @@ class Settings extends Model
      * @var array
      */
     protected $casts = [
-        'value' => 'array', // Assuming value is stored as JSON
+        'membership_fee' => 'float',
     ];
 }

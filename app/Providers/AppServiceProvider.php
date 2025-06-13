@@ -25,6 +25,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::define('admin', function ($user) {
+            return $user->type === 'board';
+        });
+        Gate::define('member', function ($user) {
+            return $user->type === 'member';
+        });
     }
 }

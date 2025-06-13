@@ -4,6 +4,8 @@ namespace App\Providers;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\SettingsShippingCost;
+use App\Models\User;
+use App\Policies\MembershipFeePolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -13,14 +15,12 @@ class AuthServiceProvider extends ServiceProvider
         Product::class => 'App\Policies\ProductPolicy',
         Category::class => 'App\Policies\CategoryPolicy',
         SettingsShippingCost::class => 'App\Policies\SettingsShippingCostsPolicy',
+        MembershipFeePolicy::class => 'App\Policies\MembershipFeePolicy',
+        User::class => 'App\Policies\DashboardPolicy',
     ];
 
     public function boot()
     {
         $this->registerPolicies();
-
-        Gate::define('board', function ($user) {
-            return $user->type === 'board'; // ou a lógica do teu sistema
-        });
     }
 }

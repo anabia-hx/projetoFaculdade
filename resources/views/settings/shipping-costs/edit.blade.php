@@ -22,7 +22,7 @@
                     @csrf
                     @method('PUT')
                     <div class="mt-6 space-y-4">
-                        @include('settings.shipping-costs.partials.fields', ['mode' => 'edit', 'shippingCost' => $shippingCost])
+                        @include('settings.shipping-costs.partials.fields', ['mode' => 'edit', 'shipping_cost' => $shippingCost])
                     </div>
                     <div class="flex mt-6">
                         <flux:button variant="primary" type="submit"  class="uppercase">Save</flux:button>

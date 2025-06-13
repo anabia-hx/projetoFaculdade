@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\StockAdjustment;
+use App\Models\Product;
+use App\Http\Requests\UpdateStockRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class StockAdjustmentController extends Controller
@@ -50,9 +53,13 @@ class StockAdjustmentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, StockAdjustment $stockAdjustment)
+    public function updateStock(UpdateStockRequest $request, Product $product): RedirectResponse
     {
-        //
+        $product->stock = $request->input('quantity_changed');
+        $product->save();
+        return redirect()->route('products.index')
+            ->with('alert-type', 'success')
+            ->with('alert-msg', "Stock for product {$product->name} ({$product->id}) updated successfully.");
     }
 
     /**

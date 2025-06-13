@@ -30,17 +30,6 @@
                 <div class="mt-6 space-y-4">
                     @include('products.partials.fields', ['mode' => 'show'])
                 </div>
-                @can('viewAny', App\Models\Category::class)
-                    <h3 class="pt-16 pb-4 text-2xl font-medium text-gray-900 dark:text-gray-100">
-                        Categories
-                    </h3>
-                    <x-categories.table :categories="$product->categories"
-                                    :showView="true"
-                                    :showEdit="false"
-                                    :showDelete="false"
-                                    class="pt-4"
-                    />
-                @endcan
             </section>
         </div>
     </div>

@@ -14,13 +14,8 @@
                     </div>
                 @endcan
                 <div class="my-4 font-base text-sm text-gray-700 dark:text-gray-300">
-                    <x-products.table
-    :products="$products"
-    :showCategory="true"
-    :showView="true"
-    :showEdit="auth()->user()?->type === 'board'"
-    :showDelete="auth()->user()?->type === 'board'"
-/>
+                    <x-products.table :products="$products" :showCategory="true" :showView="true"
+                        :showEdit="auth()->user()?->type === 'board'" :showDelete="auth()->user()?->type === 'board'" />
                 </div>
                 <div class="mt-4">
                     {{ $products->links() }}

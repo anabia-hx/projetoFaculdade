@@ -23,7 +23,10 @@ class ShippingCostController extends Controller
      */
     public function create()
     {
-        return view('settings.shipping-costs.create');
+        
+        return view('settings.shipping-costs.create', [
+            'shippingCost' => new SettingsShippingCost(),
+        ]);
     }
 
     /**
@@ -35,14 +38,6 @@ class ShippingCostController extends Controller
 
         return redirect()->route('settings.shipping-costs.index')
             ->with('message', 'Shipping cost created successfully!');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
     }
 
     /**

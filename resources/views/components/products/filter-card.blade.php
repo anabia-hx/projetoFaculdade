@@ -20,7 +20,7 @@
                 </div>
                 <div class="w-20">
                     <flux:select name="category_id" label="Category" class="grow">
-                        <flux:select.option value="" :selected="empty($category)">Todos</flux:select.option>
+                        <flux:select.option value="" :selected="empty($category)">All</flux:select.option>
                         @foreach ($categories as $value => $description)
                         <flux:select.option value="{{ $value }}"  :selected="$category === $value">{{ $description }}</flux:select.option>
                         @endforeach

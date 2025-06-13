@@ -8,6 +8,7 @@
                     <span class="font-bold text-green-600">{{ number_format($cost->min_value_threshold, 2) }}€ - {{ number_format($cost->max_value_threshold, 2) }}€</span>
                 </div>
                 <div class="flex gap-2 mt-auto">
+                    @can('admin')
                     @if($showEdit)
                         <flux:button size="sm" variant="ghost" :href="route('settings.shipping-costs.edit', ['shipping_cost' => $cost])">
                             <flux:icon.pencil-square class="size-5" />
@@ -22,6 +23,7 @@
                             </flux:button>
                         </form>
                     @endif
+                    @endcan
                 </div>
             </div>
         @endforeach

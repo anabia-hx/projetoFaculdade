@@ -97,7 +97,6 @@ class ProductController extends \Illuminate\Routing\Controller
      */
     public function show(Product $product): View
     {
-        $products = Product::orderBy('name')->get();
         return view('products.show')
             ->with('product', $product);
     }
@@ -132,7 +131,6 @@ class ProductController extends \Illuminate\Routing\Controller
             ->with('alert-type', 'success')
             ->with('alert-msg', $htmlMessage);
     }
-
 
     /**
      * Remove the specified resource from storage.

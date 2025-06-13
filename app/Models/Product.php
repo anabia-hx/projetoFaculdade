@@ -29,12 +29,30 @@ class Product extends Model
         'deleted_at' => 'datetime',
     ];
 
+    public function discountedPrice(int $quantity = null, int $decimals = 2): float
+    {
+        // Verifica se há desconto e se a quantidade mínima foi atingida
+        $applyDiscount = $this->discount > 0 && 
+                        ($quantity === null || $quantity >= $this->discount_min_qty);
+        
+        if (!$applyDiscount) {
+            return round($this->price, $decimals);
+        }
+        
+        // Cálculo do preço com desconto
+        $discountAmount = $this->price * ($this->discount / 100);
+        $finalPrice = $this->price - $discountAmount;
+        
+        return round(max(0, $discountAmount), $decimals);
+    }
+
     public function descriptionInPortuguese()
     {
         return $this->description
             ? GoogleTranslate::trans($this->description, 'pt')
             : '';
     }
+
     /**
      * Get the category that owns the product.
      */
