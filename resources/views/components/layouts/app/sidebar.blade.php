@@ -13,12 +13,24 @@
             <x-app-logo />
         </a>
 
-        <flux:navlist variant="outline">
-            <flux:navlist.group :heading="__('Platform')" class="grid">
-                <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
-                    wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
-            </flux:navlist.group>
-        </flux:navlist>
+       <flux:navlist variant="outline">
+    <flux:navlist.group :heading="__('Platform')" class="grid">
+        <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
+            wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
+
+        @auth
+            @if(auth()->user()->type === 'member' || auth()->user()->type === 'pending_member')
+                <flux:navlist.item icon="identification"
+                    :href="route('user.card.panel')"
+                    :current="request()->routeIs('user.card.panel')"
+                    wire:navigate>
+                    MemberCard
+                </flux:navlist.item>
+            @endif
+        @endauth
+    </flux:navlist.group>
+</flux:navlist>
+
 
         <flux:spacer />
 
@@ -27,17 +39,20 @@
                 target="_blank">
                 {{ __('Repository') }}
             </flux:navlist.item>
-
-            <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire"
-                target="_blank">
-                {{ __('Documentation') }}
-            </flux:navlist.item>
         </flux:navlist>
 
         <!-- Desktop User Menu -->
         <flux:dropdown position="bottom" align="start">
-            <flux:profile :name="auth()->user()->name" :initials="auth()->user()->initials()"
-                icon-trailing="chevrons-up-down" />
+         @php
+    $profileName = auth()->user()->name . ' (' . ucfirst(auth()->user()->type) . ')';
+@endphp
+
+<flux:profile
+    :name="$profileName"
+    :initials="auth()->user()->initials()"
+    icon-trailing="chevrons-up-down"
+/>
+>
 
             <flux:menu class="w-[220px]">
                 <flux:menu.radio.group>
@@ -61,7 +76,8 @@
                 <flux:menu.separator />
 
                 <flux:menu.radio.group>
-                    <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>{{ __('Settings') }}
+                    <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>
+                        {{ __('Settings') }}
                     </flux:menu.item>
                 </flux:menu.radio.group>
 
@@ -108,7 +124,8 @@
                 <flux:menu.separator />
 
                 <flux:menu.radio.group>
-                    <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>{{ __('Settings') }}
+                    <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>
+                        {{ __('Settings') }}
                     </flux:menu.item>
                 </flux:menu.radio.group>
 

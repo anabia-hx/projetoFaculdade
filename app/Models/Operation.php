@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Operation extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
         'card_id',
         'order_id',
@@ -19,19 +21,14 @@ class Operation extends Model
     ];
 
     protected $casts = [
-        'amount' => 'decimal:2',
+        'value' => 'decimal:2',
     ];
 
-    /**
-     * Get the card associated with the operation.
-     */
     public function card()
     {
         return $this->belongsTo(Card::class, 'card_id');
     }
-    /**
-     * Get the order associated with the operation.
-     */
+
     public function order()
     {
         return $this->belongsTo(Order::class, 'order_id');
