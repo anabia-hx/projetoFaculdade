@@ -28,10 +28,10 @@ class Category extends Model
 
     public function getImageFullUrlAttribute()
     {
-        if ($this->image && Storage::disk('public')->exists($this->image)) {
-            return Storage::url($this->image);
+        if ($this->image && Storage::disk('public')->exists("categories/{$this->image}")) {
+            return Storage::url("categories/{$this->image}");
         }
-        return null;
+        return asset('storage/categories/category_no_image.png');
     }
 
     public function products()

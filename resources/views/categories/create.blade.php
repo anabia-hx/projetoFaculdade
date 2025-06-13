@@ -11,6 +11,7 @@
                     </div>
                     <div class="flex mt-6">
                         <flux:button variant="primary" type="submit"  class="uppercase">Save</flux:button>
+                         <flux:button variant="filled" class="uppercase ms-4" href="{{ route('categories.index') }}">Cancel</flux:button>
                     </div>
                 </form>
             </section>

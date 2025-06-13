@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 use App\Traits\ProductImageFileStorage;
+use Stichoza\GoogleTranslate\GoogleTranslate;
 
 class Product extends Model
 {
-    use SoftDeletes;    
+    use SoftDeletes;
     use ProductImageFileStorage;
     protected $fillable = [
         'name',
@@ -27,6 +28,13 @@ class Product extends Model
         'price' => 'decimal:2',
         'deleted_at' => 'datetime',
     ];
+
+    public function descriptionInPortuguese()
+    {
+        return $this->description
+            ? GoogleTranslate::trans($this->description, 'pt')
+            : '';
+    }
     /**
      * Get the category that owns the product.
      */
@@ -53,14 +61,14 @@ class Product extends Model
         return $this->hasMany(ItemOrder::class, 'product_id');
     }
     /**
-     * Get the image URL for the product.
+     * Get the photo URL for the product.
      */
-    public function getImageFullUrlAttribute()
+    public function getPhotoFullUrlAttribute()
     {
         if ($this->photo && Storage::disk('public')->exists("products/{$this->photo}")) {
             return Storage::url("products/{$this->photo}");
         }
         return asset('storage/products/product_no_image.png');
     }
-    
+
 }

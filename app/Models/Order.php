@@ -36,9 +36,9 @@ class Order extends Model
     ];
 
     /**
-     * Get the customer that owns the order.
+     * Get the user that owns the order.
      */
-    public function customer()
+    public function user()
     {
         return $this->belongsTo(User::class, 'member_id');
     }

@@ -13,24 +13,12 @@
             <x-app-logo />
         </a>
 
-       <flux:navlist variant="outline">
-    <flux:navlist.group :heading="__('Platform')" class="grid">
-        <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
-            wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
-
-        @auth
-            @if(auth()->user()->type === 'member' || auth()->user()->type === 'pending_member')
-                <flux:navlist.item icon="identification"
-                    :href="route('user.card.panel')"
-                    :current="request()->routeIs('user.card.panel')"
-                    wire:navigate>
-                    MemberCard
-                </flux:navlist.item>
-            @endif
-        @endauth
-    </flux:navlist.group>
-</flux:navlist>
-
+        <flux:navlist variant="outline">
+            <flux:navlist.group :heading="__('Platform')" class="grid">
+                <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
+                    wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
+            </flux:navlist.group>
+        </flux:navlist>
 
         <flux:spacer />
 
@@ -38,6 +26,11 @@
             <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit"
                 target="_blank">
                 {{ __('Repository') }}
+            </flux:navlist.item>
+
+            <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire"
+                target="_blank">
+                {{ __('Documentation') }}
             </flux:navlist.item>
         </flux:navlist>
 

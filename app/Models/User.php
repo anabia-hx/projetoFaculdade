@@ -110,12 +110,10 @@ class User extends Authenticatable implements MustVerifyEmail
     }
     public function getPhotoFullUrlAttribute()
     {
-        if ($this->photo_url && Storage::disk('public')->exists("users/{$this->photo_url}")) {
-            return asset("storage/users/{$this->photo_url}");
+        if ($this->photo && Storage::disk('public')->exists("users/{$this->photo}")) {
+            return Storage::url("users/{$this->photo}");
         }
-        return null;
-        // Alternative to the above code - returns a default photo if the user has no photo
-        //return asset("storage/photos/anonymous.png");
+        return asset("storage/users/anonymous.png");
     }
     
     public function card(): HasOne
@@ -124,11 +122,15 @@ class User extends Authenticatable implements MustVerifyEmail
     }
     public function supply_orders(): HasMany
     {
-        return $this->hasMany(SupplyOrder::class, 'user_id', 'id')->withTrashed();
+        return $this->hasMany(SupplyOrder::class, 'registered_by_user_id', 'id');
     }
     public function stock_adjustments(): HasMany
     {
-        return $this->hasMany(StockAdjustment::class, 'user_id', 'id')->withTrashed();
+        return $this->hasMany(StockAdjustment::class, 'registered_by_user_id', 'id');
+    }
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class, 'member_id', 'id');
     }
 
 

@@ -7,7 +7,7 @@
                 <form method="POST" action="{{ route('products.store') }}">
                     @csrf
                     <div class="mt-6 space-y-4">
-                        @include('products.partials.fields', ['mode' => 'create'])
+                        @include('products.partials.fields', ['mode' => 'create', 'categories' => $categories])
                     </div>
                     <div class="flex mt-6">
                         <flux:button variant="primary" type="submit"  class="uppercase">Save</flux:button>

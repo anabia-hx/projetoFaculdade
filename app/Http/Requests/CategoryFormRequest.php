@@ -23,7 +23,7 @@ class CategoryFormRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255|unique:categories,name,' . $this->category?->id,
-            'image' => 'nullable|image|max:4096', // 4MB max
+            'image_file' => 'nullable|image|max:4096', // 4MB max
         ];
     }
 }

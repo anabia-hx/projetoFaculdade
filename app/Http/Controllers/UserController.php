@@ -13,7 +13,7 @@ class UserController extends Controller
 {
     public function index()
     {
-        $users = User::orderBy('type')->orderBy('name')->orderBy('block')->paginate(20);
+        $users = User::orderBy('type')->orderBy('name')->orderBy('blocked')->paginate(20);
         return view('users.index', compact('users'));
     }
 
@@ -56,6 +56,7 @@ class UserController extends Controller
 
     public function show(User $user)
     {
+        
         return view('users.show', compact('user'));
     }
 
