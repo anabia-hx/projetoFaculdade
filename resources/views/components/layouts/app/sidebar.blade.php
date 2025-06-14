@@ -57,16 +57,13 @@
 
         <!-- Desktop User Menu -->
         <flux:dropdown position="bottom" align="start">
-         @php
-    $profileName = auth()->user()->name . ' (' . ucfirst(auth()->user()->type) . ')';
-@endphp
+            @php
+                $profileName = auth()->user()->name . ' (' . ucfirst(auth()->user()->type) . ')';
+            @endphp
 
-<flux:profile
-    :name="$profileName"
-    :initials="auth()->user()->initials()"
-    icon-trailing="chevrons-up-down"
-/>
->
+            <flux:profile :name="$profileName" :initials="auth()->user()->initials()"
+                icon-trailing="chevrons-up-down" />
+
 
             <flux:menu class="w-[220px]">
                 <flux:menu.radio.group>
