@@ -55,26 +55,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('settings/membership-fees', MembershipFeeController::class)
             ->parameters(['membership-fees' => 'setting'])
             ->names('settings.membership-fees');
-        Route::delete('categories/{category}/image', [CategoryController::class, 'destroyImage'])
-            ->name('categories.image.destroy');
-        Route::delete('products/{product}/image', [ProductController::class, 'destroyImage'])
-            ->name('products.photo.destroy');
-    });
-
-    Route::patch('products/{product}/updateStock', [StockAdjustmentController::class, 'updateStock'])
-        ->name('products.stock.update');
-});
-
-/*Route::get('courses/showcase', [CourseController::class, 'showCase'])
- ->name('courses.showcase');
-Route::resource('courses', CourseController::class);
-Route::resource('disciplines', DisciplineController::class);
-Route::resource('departments', DepartmentController::class);*/
-
-require __DIR__ . '/auth.php';
-
-
-
         // 🧼 Remoção de imagens
         Route::delete('categories/{category}/image', [CategoryController::class, 'destroyImage'])->name('categories.image.destroy');
         Route::delete('products/{product}/image', [ProductController::class, 'destroyImage'])->name('products.image.destroy');
@@ -95,10 +75,10 @@ require __DIR__ . '/auth.php';
             });
     });
 
-    // 📦 Atualização de stock
-    Route::patch('products/{product}/updateStock', [ProductController::class, 'updateStock'])->name('products.stock.update');
+    Route::patch('products/{product}/updateStock', [StockAdjustmentController::class, 'updateStock'])
+        ->name('products.stock.update');
 
-    // 💳 Pagamento de inscrição
+     // 💳 Pagamento de inscrição
     Route::get('/membership/payment', [MembershipController::class, 'showPaymentForm'])->name('membership.payment');
     Route::post('/membership/payment', [MembershipController::class, 'processPayment'])->name('membership.process');
 
