@@ -1,65 +1,38 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Models;
 
-use App\Models\Operation;
-use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
-class OperationController extends Controller
+class Operation extends Model
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    use SoftDeletes;
+
+    protected $fillable = [
+        'card_id',
+        'type',
+        'value',
+        'date',
+        'debit_type',
+        'credit_type',
+        'payment_type',
+        'payment_reference',
+        'order_id',
+    ];
+
+    protected $casts = [
+        'date' => 'date', // garante que o campo é convertido em Carbon se o tipo na BD for 'date'
+        'value' => 'float',
+    ];
+
+    public function card()
     {
-        //
+        return $this->belongsTo(Card::class);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function order()
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Operation $operation)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Operation $operation)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Operation $operation)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Operation $operation)
-    {
-        //
+        return $this->belongsTo(Order::class);
     }
 }

@@ -22,5 +22,8 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
+
+        // 🔐 Gate para identificar utilizadores 'board'
+        Gate::define('admin', fn($user) => $user->type === 'board');
     }
 }
