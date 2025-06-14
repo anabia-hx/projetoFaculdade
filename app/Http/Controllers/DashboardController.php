@@ -4,13 +4,16 @@ use App\Models\Order;
 use App\Models\User;
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\ItemOrder;
+use Carbon\Carbon;
 use Illuminate\View\View;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     use \Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
-    
+
 
     /**
      * Display the dashboard with statistics.
@@ -32,6 +35,34 @@ class DashboardController extends Controller
         $categoryLabels = Category::pluck('name');
         $categoryProductCounts = Category::withCount('products')->pluck('products_count');
 
+        $newMembers = User::selectRaw('MONTH(created_at) as month, COUNT(*) as total')
+            ->where('created_at', '>=', now()->subMonths(6))
+            ->groupBy('month')
+            ->orderBy('month')
+            ->get();
+
+        $newMembersLabels = [];
+        $newMembersData = [];
+
+        foreach (range(0, 5) as $i) {
+            $month = now()->subMonths(5 - $i);
+            $label = $month->format('M');
+            $newMembersLabels[] = $label;
+
+            $data = $newMembers->firstWhere('month', $month->format('n'));
+            $newMembersData[] = $data ? $data->total : 0;
+        }
+
+        $topProducts = ItemOrder::with('product')
+            ->selectRaw('product_id, SUM(quantity) as total_sold')
+            ->groupBy('product_id')
+            ->orderByDesc('total_sold')
+            ->take(5)
+            ->get();
+
+        $topProductsLabels = $topProducts->map(fn($item) => $item->product->name);
+        $topProductsData = $topProducts->pluck('total_sold');
+
         return view('dashboard.board', compact(
             'salesThisMonth',
             'activeMembers',
@@ -39,7 +70,11 @@ class DashboardController extends Controller
             'last6Months',
             'salesByMonth',
             'categoryLabels',
-            'categoryProductCounts'
+            'categoryProductCounts',
+            'newMembersLabels',
+            'newMembersData',
+            'topProductsLabels',
+            'topProductsData'
         ));
     }
     /**

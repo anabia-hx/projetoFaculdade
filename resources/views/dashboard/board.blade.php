@@ -47,18 +47,33 @@
         <div class="bg-white dark:bg-neutral-800 p-4 rounded-xl shadow-md">
             <canvas id="salesChart" class="w-full" height="150"></canvas>
         </div>
+        <div class="grid grid-cols-2 gap-6 p-4">
+            <div class="bg-white p-4 rounded-xl shadow-md">
+                <h2 class="text-lg font-semibold mb-2">Novos Membros por Mês</h2>
+                <canvas id="newMembersChart"></canvas>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-md">
+                <h2 class="text-lg font-semibold mb-2">Top Produtos Vendidos</h2>
+                <canvas id="topProductsChart"></canvas>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-neutral-800 p-4 rounded-xl shadow-md mt-8">
+            <h2 class="text-xl font-bold mb-4">Produtos por Categoria</h2>
+            <canvas id="categoryChart" height="150"></canvas>
+        </div>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script>
             document.addEventListener('DOMContentLoaded', () => {
-                const ctx = document.getElementById('salesChart').getContext('2d');
-
-                const labels = {!! json_encode($last6Months->values()) !!};
+                // Sales Chart
+                const salesCtx = document.getElementById('salesChart').getContext('2d');
+                const salesLabels = {!! json_encode($last6Months->values()) !!};
                 const salesData = {!! json_encode($salesByMonth->values()) !!};
 
-                new Chart(ctx, {
+                new Chart(salesCtx, {
                     type: 'bar',
                     data: {
-                        labels: labels,
+                        labels: salesLabels,
                         datasets: [{
                             label: 'Vendas (€)',
                             data: salesData,
@@ -79,30 +94,19 @@
                             y: {
                                 beginAtZero: true,
                                 ticks: {
-                                    callback: function (value) {
-                                        return '€' + value;
-                                    }
+                                    callback: value => '€' + value
                                 }
                             }
                         }
                     }
                 });
-            });
-        </script>
-        <div class="bg-white dark:bg-neutral-800 p-4 rounded-xl shadow-md mt-8">
-            <h2 class="text-xl font-bold mb-4">Produtos por Categoria</h2>
-            <canvas id="categoryChart" height="150"></canvas>
-        </div>
 
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                const ctx = document.getElementById('categoryChart').getContext('2d');
-
+                // Category Chart
+                const categoryCtx = document.getElementById('categoryChart').getContext('2d');
                 const categoryLabels = {!! json_encode($categoryLabels) !!};
                 const productCounts = {!! json_encode($categoryProductCounts) !!};
 
-                new Chart(ctx, {
+                new Chart(categoryCtx, {
                     type: 'pie',
                     data: {
                         labels: categoryLabels,
@@ -129,6 +133,37 @@
                     }
                 });
             });
+
+            const newMembersCtx = document.getElementById('newMembersChart');
+            new Chart(newMembersCtx, {
+                type: 'line',
+                data: {
+                    labels: {!! json_encode($newMembersLabels) !!},
+                    datasets: [{
+                        label: 'Novos Membros',
+                        data: {!! json_encode($newMembersData) !!},
+                        backgroundColor: 'rgba(59,130,246,0.5)',
+                        borderColor: '#3b82f6',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                }
+            });
+
+            const topProductsCtx = document.getElementById('topProductsChart');
+            new Chart(topProductsCtx, {
+                type: 'bar',
+                data: {
+                    labels: {!! json_encode($topProductsLabels) !!},
+                    datasets: [{
+                        label: 'Unidades Vendidas',
+                        data: {!! json_encode($topProductsData) !!},
+                        backgroundColor: '#f59e0b'
+                    }]
+                }
+            });
         </script>
+
+        
     </div>
 </x-layouts.app>

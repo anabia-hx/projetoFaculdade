@@ -28,10 +28,10 @@
 <div class="flex flex-row sm:flex-row sm space-x-4">
     <flux:input name="price" label="Price" value="{{ old('price', $product->price) }}" :disabled="$readonly" />
     <flux:input name="stock" label="Stock" value="{{ old('stock', $product->stock) }}" :disabled="$readonly" />
-    <flux:input name="discount" label="Discount" value="{{ old('discount', $product->discount) }}"
+    <flux:input name="discount" label="Discount" value="{{old('discount', $product->discount) }}%"
         :disabled="$readonly" />
     <flux:input name="discounted_price" label="Discounted Price"
-        value="{{ old('discounted_price', $product->discounted_price) }}" :disabled="$readonly" />
+        value="-{{ old('discounted_price', $product->discountedPrice()) }}" :disabled="$readonly" />
     <flux:input name="stock_upper_limit" label="Stock Upper Limit"
         value="{{ old('stock_upper_limit', $product->stock_upper_limit) }}" :disabled="$readonly" />
     <flux:input name="stock_lower_limit" label="Stock Lower Limit"

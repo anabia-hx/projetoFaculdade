@@ -6,13 +6,6 @@ use App\Models\User;
 
 class DashboardPolicy
 {
-    /**
-     * Create a new policy instance.
-     */
-    public function __construct()
-    {
-        //
-    }
     public function viewBoard(User $user)
     {
         return $user->type === 'board';

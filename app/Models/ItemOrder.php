@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class ItemOrder extends Model
 {
+
+    protected $table = 'items_orders';
     protected $fillable = [
         'product_id',
         'order_id',

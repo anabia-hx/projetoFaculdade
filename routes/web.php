@@ -11,6 +11,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\StockAdjustmentController;
 use Livewire\Volt\Volt;
 
 // 🏠 Página inicial pública
@@ -40,8 +41,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
 
-    // 🗂️ Categorias e Produtos (apenas ações protegidas)
-    Route::resource('products', ProductController::class)->except(['index']);
     Route::resource('categories', CategoryController::class);
 
     // 📊 Dashboard de membros
@@ -56,7 +55,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('settings/membership-fees', MembershipFeeController::class)
             ->parameters(['membership-fees' => 'setting'])
             ->names('settings.membership-fees');
-
         // 🧼 Remoção de imagens
         Route::delete('categories/{category}/image', [CategoryController::class, 'destroyImage'])->name('categories.image.destroy');
         Route::delete('products/{product}/image', [ProductController::class, 'destroyImage'])->name('products.image.destroy');
@@ -77,10 +75,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             });
     });
 
-    // 📦 Atualização de stock
-    Route::patch('products/{product}/updateStock', [ProductController::class, 'updateStock'])->name('products.stock.update');
+    Route::patch('products/{product}/updateStock', [StockAdjustmentController::class, 'updateStock'])
+        ->name('products.stock.update');
 
-    // 💳 Pagamento de inscrição
+     // 💳 Pagamento de inscrição
     Route::get('/membership/payment', [MembershipController::class, 'showPaymentForm'])->name('membership.payment');
     Route::post('/membership/payment', [MembershipController::class, 'processPayment'])->name('membership.process');
 
