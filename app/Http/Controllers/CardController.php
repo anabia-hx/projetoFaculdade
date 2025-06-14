@@ -18,7 +18,7 @@ class CardController extends Controller
     $user = Auth::user();
     $card = $user->card;
 
-    return view('card', [
+    return view('users.card', [
         'user' => $user,
         'card' => $card
     ]);
@@ -29,8 +29,15 @@ class CardController extends Controller
      */
     public function showCard()
     {
-        $user = Auth::user();
-        $card = $user->card;
+       $user = Auth::user();
+
+if (!$user || !$user->card) {
+    return back()->withErrors(['card' => '❌ Cartão não encontrado.']);
+}
+
+$card = $user->card;
+
+      
 
         if (!$card) {
             return back()->with('message', 'Ainda não tens cartão virtual.');
@@ -44,8 +51,15 @@ class CardController extends Controller
      */
     public function operations()
     {
-        $user = Auth::user();
-        $card = $user->card;
+$user = Auth::user();
+
+if (!$user || !$user->card) {
+    return back()->withErrors(['card' => '❌ Cartão não encontrado.']);
+}
+
+$card = $user->card;
+
+
 
         if (!$card) {
             return redirect()->route('user.card.panel')->with('message', 'Ainda não tens cartão.');
@@ -61,14 +75,20 @@ class CardController extends Controller
      */
     public function showTopUpForm()
     {
-        $user = Auth::user();
-        $card = $user->card;
+$user = Auth::user();
+
+if (!$user || !$user->card) {
+    return back()->withErrors(['card' => '❌ Cartão não encontrado.']);
+}
+
+$card = $user->card;
+
 
         if (!$card) {
             return redirect()->route('user.card.panel')->with('message', 'Ainda não tens cartão.');
         }
 
-        return view('card-topup', compact('card'));
+        return view('users.card-topup', compact('card'));
 
     }
 
@@ -80,12 +100,18 @@ class CardController extends Controller
     $request->validate([
         'payment_type' => 'required|in:visa,paypal,mbway',
         'reference' => 'required|string',
-        'cvc' => 'nullable|string',
+        'cvc' => 'nullable|integer',
         'value' => 'required|numeric|min:1'
     ]);
 
-    $user = Auth::user();
-    $card = $user->card;
+   $user = Auth::user();
+
+if (!$user || !$user->card) {
+    return back()->withErrors(['card' => '❌ Cartão não encontrado.']);
+}
+
+$card = $user->card;
+
 
     if (!$card) {
         return redirect()->route('user.card.panel')->withErrors(['card' => '❌ Cartão não encontrado.']);
@@ -103,6 +129,14 @@ class CardController extends Controller
 
     // Atualiza o saldo do cartão
     $card->increment('balance', $request->value);
+   
+   
+    $formattedPaymentType = match ($request->payment_type) {
+    'visa' => 'Visa',
+    'paypal' => 'PayPal',
+    'mbway' => 'MB WAY',
+};
+
 
     // Regista a operação
     Operation::create([
@@ -110,7 +144,7 @@ class CardController extends Controller
         'type' => 'credit',
         'value' => $request->value,
         'date' => now(),
-        'payment_type' => $request->payment_type,
+        'payment_type' => $formattedPaymentType,
         'payment_reference' => $request->reference,
     ]);
 

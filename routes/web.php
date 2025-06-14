@@ -8,9 +8,10 @@ use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\MembershipFeeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MembershipController;
+use App\Http\Controllers\CardController;
+use App\Http\Controllers\Auth\RegisterController;
 use Livewire\Volt\Volt;
-
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,39 +34,64 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
-        
+
+    // 🗂️ Categorias e Produtos
     Route::resource('categories', CategoryController::class);
     Route::resource('products', ProductController::class);
 
+    // 📊 Dashboard de membros
+    Route::get('/dashboard/member', [DashboardController::class, 'member'])->name('dashboard.member');
 
-    Route::get('/dashboard/member', [DashboardController::class, 'member'])
-        ->name('dashboard.member');
-
-
+    // 👨‍💼 Secção exclusiva do board
     Route::middleware(['can:admin'])->group(function () {
-        Route::get('/dashboard/board', [DashboardController::class, 'board'])
-            ->name('dashboard.board');
-        Route::resource('settings/shipping-costs', ShippingCostController::class)
-            ->names('settings.shipping-costs');
+        Route::get('/dashboard/board', [DashboardController::class, 'board'])->name('dashboard.board');
+
+        // 🧾 Custos de envio e quotas
+        Route::resource('settings/shipping-costs', ShippingCostController::class)->names('settings.shipping-costs');
         Route::resource('settings/membership-fees', MembershipFeeController::class)
             ->parameters(['membership-fees' => 'setting'])
             ->names('settings.membership-fees');
-        Route::delete('categories/{category}/image', [CategoryController::class, 'destroyImage'])
-        ->name('categories.image.destroy');
-        Route::delete('products/{product}/image', [ProductController::class, 'destroyImage'])
-        ->name('products.image.destroy');
+
+        // 🧼 Remoção de imagens
+        Route::delete('categories/{category}/image', [CategoryController::class, 'destroyImage'])->name('categories.image.destroy');
+        Route::delete('products/{product}/image', [ProductController::class, 'destroyImage'])->name('products.image.destroy');
+
+        // 👥 Gestão de Utilizadores (board only)
+        Route::prefix('boardManagement')
+            ->name('boardManagement.')
+            ->middleware('can:admin') // ✅ usa o gate definido no AuthServiceProvider
+            ->group(function () {
+                Route::get('/', [UserController::class, 'index'])->name('index');
+                Route::get('/create', [UserController::class, 'create'])->name('create');
+                Route::post('/', [UserController::class, 'store'])->name('store');
+                Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit');
+                Route::put('/{user}', [UserController::class, 'update'])->name('update');
+                Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
+                Route::put('/{user}/block', [UserController::class, 'block'])->name('block');
+                Route::put('/{user}/promote', [UserController::class, 'promote'])->name('promote');
+            });
     });
 
-    Route::patch('products/{product}/updateStock', [ProductController::class, 'updateStock'])
-        ->name('products.stock.update');
+    // 📦 Atualização de stock
+    Route::patch('products/{product}/updateStock', [ProductController::class, 'updateStock'])->name('products.stock.update');
+
+    // 💳 Pagamento de inscrição
+    Route::get('/membership/payment', [MembershipController::class, 'showPaymentForm'])->name('membership.payment');
+    Route::post('/membership/payment', [MembershipController::class, 'processPayment'])->name('membership.process');
+
+    // 🪪 Cartão de Membro
+    Route::get('/user/card', [CardController::class, 'showCard'])->name('user.card');
+    Route::get('/user/card/panel', [CardController::class, 'showCardPanel'])->name('user.card.panel');
+    Route::get('/user/card/topup', [CardController::class, 'showTopUpForm'])->name('user.card.topup.form');
+    Route::post('/user/card/topup', [CardController::class, 'topUp'])->name('user.card.topup');
+    Route::get('/user/card/operations', [CardController::class, 'operations'])->name('user.card.operations');
+
+    // Definindo as rotas para Settings fora do grupo do board
+    Route::get('/livewire/settings/profile', [SettingsController::class, 'edit'])->name('settings.edit');
+    Route::post('/settings/profile', [SettingsController::class, 'saveProfile'])->name('settings.saveProfile');
 });
 
-/*Route::get('courses/showcase', [CourseController::class, 'showCase'])
- ->name('courses.showcase');
-Route::resource('courses', CourseController::class);
-Route::resource('disciplines', DisciplineController::class);
-Route::resource('departments', DepartmentController::class);*/
+// 📝 Registo (fora da autenticação)
 
+// Auth (login, logout, verificação)
 require __DIR__.'/auth.php';
-
-

@@ -29,16 +29,19 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public $timestamps = true;
 
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'type',
-        'blocked',
-        'gender',
-        'photo',
-        'nif'
-    ];
+   protected $fillable = [
+    'name',
+    'email',
+    'password',
+    'type',
+    'blocked',
+    'gender',
+    'photo',
+    'nif',
+    'default_delivery_address',
+    'default_payment_type',
+    'default_payment_reference',
+];
 
     /**
      * The attributes that should be hidden for serialization.
