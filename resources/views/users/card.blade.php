@@ -1,6 +1,7 @@
 <x-layouts.app :title="__('Cartão de Membro')">
     <div class="container max-w-2xl mx-auto mt-6 space-y-6">
         <h2 class="text-2xl font-semibold mb-4">Member Card Panel</h2>
+        
 
         <div class="bg-white shadow rounded p-4">
             <p><strong>Name:</strong> {{ $user->name }}</p>

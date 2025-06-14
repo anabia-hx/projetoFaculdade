@@ -127,6 +127,9 @@ $card = $user->card;
         return back()->withErrors(['payment' => '❌ Pagamento falhou.']);
     }
 
+
+
+    
     // Atualiza o saldo do cartão
     $card->increment('balance', $request->value);
    

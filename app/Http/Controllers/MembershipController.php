@@ -89,10 +89,10 @@ class MembershipController extends Controller
         }
 
         // Se o pagamento falhar
-        if (!$success) {
-            return back()->withErrors(['payment' => '❌ Simulated payment failed.']);
+       if (!$success) {
+        return back()->with('alert-type', 'danger')
+                        ->with('alert-msg', "Error :)");
         }
-
         // Atualiza o tipo de pagamento para o banco de dados
         $paymentTypeDB = match ($paymentType) {
             'visa' => 'Visa',

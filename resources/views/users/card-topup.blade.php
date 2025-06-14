@@ -6,6 +6,16 @@
     <form method="POST" action="{{ route('user.card.topup') }}" class="bg-white dark:bg-zinc-800 shadow rounded-xl p-6">
         @csrf
 
+                @error('card')
+                <div id="card-error" class="text-red-500 text-sm mt-2">{{ $message }}</div>
+                @enderror
+
+
+                
+                @error('payment')
+                <div id="payment-error" class="text-red-500 text-sm mt-2">{{ $message }}</div>
+                @enderror
+
         {{-- PAYMENT METHOD --}}
         <div class="mb-4">
             <label for="payment_type" class="block font-medium mb-1">Payment Method</label>
@@ -20,6 +30,8 @@
                 <option value="mbway" {{ old('payment_type') == 'mbway' ? 'selected' : '' }}>MB WAY</option>
             </select>
         </div>
+
+           
 
         {{-- REFERENCE --}}
         <div class="mb-4" id="reference-container">
@@ -89,6 +101,19 @@
         const mbwayNote = document.getElementById('mbway-note');
         const reference = document.getElementById('reference');
         const referenceLabel = document.querySelector("label[for='reference']");
+      
+      
+      
+        /* var paymentError = document.getElementById('payment-error');
+        if (paymentError) {
+            paymentError.style.display = 'none';
+        }
+
+        var cardError = document.getElementById('card-error');
+        if (cardError) {
+            cardError.style.display = 'none';
+        } */
+
 
         cvc.style.display = 'none';
         paypalNote.style.display = 'none';

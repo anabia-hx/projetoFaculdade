@@ -2,7 +2,9 @@
     <div class="flex min-h-screen">
         <!-- Sidebar -->
         <aside class="w-64 bg-gray-100 p-4 border-r">
+            
             <h2 class="text-xl font-semibold mb-4">Payment Method</h2>
+            
             <ul class="mb-4 space-y-2">
                 <li>
                     <button type="button" onclick="selectPayment('visa')" class="w-full text-left py-2 px-4 rounded bg-blue-100 hover:bg-blue-200">💳 Visa</button>
@@ -38,6 +40,11 @@
                 <input type="hidden" name="reference" id="final-reference">
                 <input type="hidden" name="cvc" id="final-cvc">
                 <input type="hidden" name="amount" id="final-amount">
+              
+              
+                @error('reference')
+                <div id="reference-error" class="text-red-500 text-sm mt-2">{{ $message }}</div>
+                @enderror
 
                 <!-- VISA Fields -->
                 <div id="visa-fields" class="hidden">
@@ -84,6 +91,10 @@
             document.getElementById('visa-fields').style.display = 'none';
             document.getElementById('paypal-fields').style.display = 'none';
             document.getElementById('mbway-fields').style.display = 'none';
+            var referenceError = document.getElementById('reference-error');
+            if (referenceError) {
+                referenceError.style.display = 'none';
+            }
 
             if (method === 'visa') document.getElementById('visa-fields').style.display = 'block';
             if (method === 'paypal') document.getElementById('paypal-fields').style.display = 'block';

@@ -40,7 +40,7 @@ new class extends Component {
         $formattedPaymentType = match (strtolower($this->default_payment_type)) {
             'visa' => 'Visa',
             'paypal' => 'PayPal',
-            'mbway' => 'MB WAY',
+            'mb way' => 'MB WAY',
             default => null,  // If the value is not valid, set it to null
         };
 
@@ -182,7 +182,7 @@ new class extends Component {
                     <option value="">Select method</option>
                     <option value="visa" {{ old('payment_type', $default_payment_type) == 'visa' ? 'selected' : '' }}>Visa</option>
                     <option value="paypal" {{ old('payment_type', $default_payment_type) == 'paypal' ? 'selected' : '' }}>PayPal</option>
-                    <option value="mbway" {{ old('payment_type', $default_payment_type) == 'mbway' ? 'selected' : '' }}>MB WAY</option>
+                    <option value="mb way" {{ old('payment_type', $default_payment_type) == 'mb way' ? 'selected' : '' }}>MB WAY</option>
                 </select>
 
                 @error('payment_type')
