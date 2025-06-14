@@ -114,6 +114,11 @@ new #[Layout('components.layouts.auth')] class extends Component {
         {{ __('Already have an account?') }}
         <flux:link :href="route('login')" wire:navigate>{{ __('Log in') }}</flux:link>
     </div>
+
+    <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400 mt-2">
+        {{ __('Want to browse without an account?') }}
+        <flux:link :href="route('products.index')" wire:navigate>{{ __('Enter anonymously') }}</flux:link>
+    </div>
 </div>
 blade;
     }

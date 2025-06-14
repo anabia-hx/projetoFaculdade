@@ -13,10 +13,15 @@ use App\Http\Controllers\CardController;
 use App\Http\Controllers\Auth\RegisterController;
 use Livewire\Volt\Volt;
 
+// 🏠 Página inicial pública
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+// 🛒 Catálogo público (acesso anónimo permitido)
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+
+// 📊 Dashboard redireciona conforme o tipo de utilizador
 Route::get('/dashboard', function () {
     $user = auth()->user();
 
@@ -27,17 +32,17 @@ Route::get('/dashboard', function () {
     };
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// 🔐 Rotas autenticadas
 Route::middleware(['auth', 'verified'])->group(function () {
     // ⚙️ Settings com Livewire Volt
     Route::redirect('settings', 'settings/profile');
-
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
 
-    // 🗂️ Categorias e Produtos
+    // 🗂️ Categorias e Produtos (apenas ações protegidas)
+    Route::resource('products', ProductController::class)->except(['index']);
     Route::resource('categories', CategoryController::class);
-    Route::resource('products', ProductController::class);
 
     // 📊 Dashboard de membros
     Route::get('/dashboard/member', [DashboardController::class, 'member'])->name('dashboard.member');
@@ -59,7 +64,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // 👥 Gestão de Utilizadores (board only)
         Route::prefix('boardManagement')
             ->name('boardManagement.')
-            ->middleware('can:admin') // ✅ usa o gate definido no AuthServiceProvider
+            ->middleware('can:admin')
             ->group(function () {
                 Route::get('/', [UserController::class, 'index'])->name('index');
                 Route::get('/create', [UserController::class, 'create'])->name('create');
@@ -86,12 +91,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/user/card/topup', [CardController::class, 'topUp'])->name('user.card.topup');
     Route::get('/user/card/operations', [CardController::class, 'operations'])->name('user.card.operations');
 
-    // Definindo as rotas para Settings fora do grupo do board
+    // ⚙️ Settings fora da secção do board
     Route::get('/livewire/settings/profile', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::post('/settings/profile', [SettingsController::class, 'saveProfile'])->name('settings.saveProfile');
 });
 
-// 📝 Registo (fora da autenticação)
-
-// Auth (login, logout, verificação)
+// 🔐 Auth (login, logout, registo, verificação de email)
 require __DIR__.'/auth.php';

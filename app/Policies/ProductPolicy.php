@@ -1,31 +1,30 @@
 <?php
 
 namespace App\Policies;
-use App\Models\Product;
+
 use App\Models\User;
-use Illuminate\Auth\Access\HandlesAuthorization;
+use App\Models\Product;
 
 class ProductPolicy
 {
-    use HandlesAuthorization;
     /**
-     * Determine whether the user can view any models.
+     * Permitir que qualquer utilizador (incluindo anónimo) veja o catálogo.
      */
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
+    {
+        return true; // ✅ permite visitantes
+    }
+
+    /**
+     * Mostrar um único produto (também pode ser público).
+     */
+    public function view(?User $user, Product $product): bool
     {
         return true;
     }
 
     /**
-     * Determine whether the user can view the model.
-     */
-    public function view(User $user, Product $product): bool
-    {
-        return true;
-    }
-
-    /**
-     * Determine whether the user can create models.
+     * Criar produtos – apenas membros do board.
      */
     public function create(User $user): bool
     {
@@ -33,7 +32,7 @@ class ProductPolicy
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Atualizar produtos – apenas membros do board.
      */
     public function update(User $user, Product $product): bool
     {
@@ -41,14 +40,26 @@ class ProductPolicy
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Apagar produtos – apenas membros do board.
      */
     public function delete(User $user, Product $product): bool
     {
         return $user->type === 'board';
     }
-    public function updateStock(User $user, Product $product): bool
+
+    /**
+     * Restaurar produtos (se usares soft deletes).
+     */
+    public function restore(User $user, Product $product): bool
     {
-        return in_array($user->type, ['employee', 'board']);
+        return $user->type === 'board';
+    }
+
+    /**
+     * Apagar permanentemente.
+     */
+    public function forceDelete(User $user, Product $product): bool
+    {
+        return $user->type === 'board';
     }
 }
