@@ -10,17 +10,16 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MembershipController;
 use App\Http\Controllers\CardController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\StockAdjustmentController;
 use Livewire\Volt\Volt;
 
 // 🏠 Página inicial pública
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [ProductController::class, 'index'])->name('home');
 
 // 🛒 Catálogo público (acesso anónimo permitido)
-Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+//Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 
 // 📊 Dashboard redireciona conforme o tipo de utilizador
 Route::get('/dashboard', function () {
@@ -42,7 +41,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
 
     Route::resource('categories', CategoryController::class);
+    Route::resource('products', ProductController::class);
+        
+    
+    Route::prefix('cart')->group(function () {
+        Route::get('/', [CartController::class, 'index'])->name('cart.index');
+        Route::post('/add/{product}', [CartController::class, 'add'])->name('cart.add');
+        Route::patch('/update', [CartController::class, 'update'])->name('cart.update');
+        Route::delete('/remove/{product}', [CartController::class, 'remove'])->name('cart.remove');
+        Route::delete('/clear', [CartController::class, 'clear'])->name('cart.clear');
+    });
 
+    Route::get('/cart/confirmation', [CartController::class, 'showConfirmationForm'])
+        ->name('cart.confirmation');
+        
+    Route::post('/cart/checkout', [CartController::class, 'checkout'])
+        ->name('cart.checkout');
+        
     // 📊 Dashboard de membros
     Route::get('/dashboard/member', [DashboardController::class, 'member'])->name('dashboard.member');
 
@@ -57,7 +72,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->names('settings.membership-fees');
         // 🧼 Remoção de imagens
         Route::delete('categories/{category}/image', [CategoryController::class, 'destroyImage'])->name('categories.image.destroy');
-        Route::delete('products/{product}/image', [ProductController::class, 'destroyImage'])->name('products.image.destroy');
+        Route::delete('products/{product}/image', [ProductController::class, 'destroyPhoto'])->name('products.photo.destroy');
 
         // 👥 Gestão de Utilizadores (board only)
         Route::prefix('boardManagement')

@@ -43,6 +43,18 @@
                         </form>
                     @endcan
                 </div>
+                <form action="{{ route('cart.add', $product) }}" method="POST" class="w-full mt-2">
+                    @csrf
+                    <div class="flex items-center gap-2">
+                        <flux:input name="quantity" type="number" min="1" max="{{ $product->stock }}" value="1"
+                            class="w-16 text-center" />
+                        <flux:button type="submit" variant="primary" size="sm" class="w-full"
+                            :disabled="$product->stock <= 0">
+                            <flux:icon.shopping-cart class="size-4 mr-1" />
+                            Adicionar
+                        </flux:button>
+                    </div>
+                </form>
 
                 <div class="flex gap-2 mt-auto">
                     @can('admin')
