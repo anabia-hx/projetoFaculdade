@@ -50,6 +50,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('/update', [CartController::class, 'update'])->name('cart.update');
         Route::delete('/remove/{product}', [CartController::class, 'remove'])->name('cart.remove');
         Route::delete('/clear', [CartController::class, 'clear'])->name('cart.clear');
+        
+        
+        
     });
 
     Route::get('/cart/confirmation', [CartController::class, 'showConfirmationForm'])
@@ -92,6 +95,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::patch('products/{product}/updateStock', [StockAdjustmentController::class, 'updateStock'])
         ->name('products.stock.update');
+      
+        Route::patch('products/{product}/clear-Stock', [ProductController::class, 'clearStock'])
+        ->name('products.clearStock');
+
+
 
      // 💳 Pagamento de inscrição
     Route::get('/membership/payment', [MembershipController::class, 'showPaymentForm'])->name('membership.payment');
@@ -111,3 +119,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 // 🔐 Auth (login, logout, registo, verificação de email)
 require __DIR__.'/auth.php';
+

@@ -23,7 +23,19 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        // 🔐 Gate para identificar utilizadores 'board'
+        //  Gate para identificar utilizadores 'board'
         Gate::define('admin', fn($user) => $user->type === 'board');
     }
+     View::composer('*', function ($view) {
+            $user = Auth::user();
+            $balance = null;
+
+            if ($user && $user->type === 'member') {
+                $card = Card::where('user_id', $user->id)->first();
+                $balance = $card ? $card->balance : 0;
+            }
+
+            $view->with('authenticatedMemberBalance', $balance);
+        });
+    
 }

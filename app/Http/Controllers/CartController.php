@@ -26,6 +26,9 @@ class CartController extends Controller
         $cart = session()->get('cart', []);
         $quantity = $request->input('quantity', 1);
 
+         $quantity *= 2;
+        
+
         if ($product->stock < $quantity) {
             return redirect()->route('cart.index')->withErrors("Quantidade de {$product->name} disponível: {$product->stock}.");
         }

@@ -1,4 +1,15 @@
 <x-layouts.app :title="'Carrinho de Compras'">
+     <div class="text-sm text-gray-700 p-3 border-b border-gray-200">
+       <span> Projeto alterado por Ana nascimento </span>
+       
+    </div>
+        @auth
+    @if (auth()->user()->type === 'member')
+        <div class="text-sm text-green-700 bg-green-50 border border-green-200 p-2 rounded">
+             Saldo do cartão: <strong>{{ number_format($authenticatedMemberBalance, 2, ',', '.') }} €</strong>
+        </div>
+    @endif
+@endauth
     <div class="max-w-6xl mx-auto px-4 py-6">
         <h2 class="text-2xl font-bold mb-6">Carrinho de Compras</h2>
 
